@@ -61,10 +61,34 @@ const deleteProduct = async (req, res) => {
   }
 };
 
+const getNameProduct = async (req, res) => {
+  try {
+    const { name } = req.params;
+    const product = await Product.find({ name: name });
+    res.status(200).json(product);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+const getPrice = async (req, res) => {
+  try {
+    const { price } = req.params;
+    const product = await Product.find({ price: Number(price) });
+    res.status(200).json(product);
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+};
+
+
+
 module.exports = {
   getProducts,
   getProduct,
   createProduct,
   updateProduct,
   deleteProduct,
+  getNameProduct,
+  getPrice
 };
